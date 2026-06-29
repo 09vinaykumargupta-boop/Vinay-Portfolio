@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vinay Kumar Gupta — Product &amp; Business Analysis Leadership</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ============ TOKENS ============ */
+:root{
+  --ink:#0B1F2A;
+  --ink-2:#0F2733;
+  --ink-3:#142F3D;
+  --paper:#F7F4EC;
+  --paper-dim:#EDE8DA;
+  --orange:#FF6B35;
+  --orange-dim:#C9501F;
+  --slate:#5C7A8A;
+  --slate-soft:#7E97A4;
+  --green:#10B981;
+  --line: rgba(247,244,236,0.14);
+  --line-strong: rgba(247,244,236,0.28);
+
+  --display: "Space Grotesk", sans-serif;
+  --body: "Source Serif 4", serif;
+  --mono: "JetBrains Mono", monospace;
+
+  --maxw: 1180px;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--ink);
+  color:var(--paper);
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+::selection{background:var(--orange);color:var(--ink);}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+}
+
+/* ============ NOISE / GRAIN TEXTURE ============ */
+.grain{
+  position:fixed; inset:0; pointer-events:none; z-index:999;
+  opacity:0.035; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============ STATUS RAIL (left, persistent) ============ */
+.rail{
+  position:fixed;
+  left:0; top:0; bottom:0;
+  width:64px;
+  border-right:1px solid var(--line);
+  z-index:200;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  padding:28px 0;
+  background:linear-gradient(180deg, rgba(11,31,42,0.92), rgba(11,31,42,0.78));
+  backdrop-filter:blur(6px);
+}
+.rail-top{
+  writing-mode:vertical-rl;
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:0.14em;
+  color:var(--slate-soft);
+}
+.rail-track{
+  position:relative;
+  flex:1;
+  width:2px;
+  background:var(--line);
+  margin:20px 0;
+  border-radius:2px;
+  overflow:hidden;
+}
+.rail-fill{
+  position:absolute; top:0; left:0; width:100%;
+  background:linear-gradient(180deg, var(--orange), var(--orange-dim));
+  height:0%;
+  border-radius:2px;
+  transition:height 0.08s linear;
+}
+.rail-dots{
+  position:absolute; left:50%; top:0; transform:translateX(-50%);
+  width:100%; height:100%;
+}
+.rail-dot{
+  position:absolute; left:50%; transform:translate(-50%,-50%);
+  width:9px;height:9px;border-radius:50%;
+  background:var(--ink); border:2px solid var(--slate);
+  transition:border-color .3s, background .3s, box-shadow .3s;
+}
+.rail-dot.active{
+  border-color:var(--orange); background:var(--orange);
+  box-shadow:0 0 0 4px rgba(255,107,53,0.18);
+}
+.rail-bottom{
+  font-family:var(--mono); font-size:9.5px; color:var(--slate-soft);
+  writing-mode:vertical-rl; letter-spacing:0.1em;
+}
+
+@media (max-width: 880px){
+  .rail{display:none;}
+}
+
+/* ============ LAYOUT SHELL ============ */
+.shell{ margin-left:64px; }
+@media (max-width: 880px){ .shell{margin-left:0;} }
+
+.wrap{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:0 48px;
+}
+@media (max-width: 720px){
+  .wrap{padding:0 22px;}
+}
+
+section{ position:relative; padding:128px 0; border-bottom:1px solid var(--line); }
+section:last-of-type{border-bottom:none;}
+@media (max-width:720px){ section{padding:84px 0;} }
+
+.eyebrow{
+  font-family:var(--mono);
+  font-size:12.5px;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--orange);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:22px;
+}
+.eyebrow::before{
+  content:"";
+  width:7px;height:7px;border-radius:50%;
+  background:var(--orange);
+  box-shadow:0 0 0 3px rgba(255,107,53,0.18);
+}
+
+h1,h2,h3{ font-family:var(--display); font-weight:600; margin:0; color:var(--paper); }
+
+.reveal{ opacity:0; transform:translateY(28px); transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+.reveal.in{ opacity:1; transform:translateY(0); }
+.reveal-delay-1{transition-delay:.08s;}
+.reveal-delay-2{transition-delay:.16s;}
+.reveal-delay-3{transition-delay:.24s;}
+
+/* ============ NAV ============ */
+.topnav{
+  position:fixed; top:0; right:0; left:64px; z-index:150;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:20px 48px;
+  font-family:var(--mono); font-size:13px;
+  background:linear-gradient(180deg, rgba(11,31,42,0.94), rgba(11,31,42,0));
+  pointer-events:none;
+}
+.topnav .brand{ pointer-events:auto; letter-spacing:0.06em; color:var(--paper); font-weight:500; }
+.topnav .brand b{ color:var(--orange); }
+.topnav nav{ display:flex; gap:28px; pointer-events:auto; }
+.topnav nav a{ color:var(--slate-soft); text-decoration:none; letter-spacing:0.04em; transition:color .2s; position:relative; }
+.topnav nav a:hover, .topnav nav a:focus-visible{ color:var(--paper); }
+.topnav nav a:focus-visible{ outline:2px solid var(--orange); outline-offset:4px; border-radius:2px; }
+@media (max-width:880px){
+  .topnav{left:0; padding:16px 22px;}
+  .topnav nav{display:none;}
+}
+
+/* ============ HERO ============ */
+.hero{
+  min-height:100vh;
+  display:flex; flex-direction:column; justify-content:center;
+  padding-top:140px; padding-bottom:80px;
+  border-bottom:1px solid var(--line);
+  position:relative;
+  overflow:hidden;
+}
+.hero-bg-grid{
+  position:absolute; inset:0; pointer-events:none; z-index:0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 70% 60% at 60% 30%, black 0%, transparent 75%);
+  opacity:0.6;
+}
+.hero-inner{ position:relative; z-index:1; }
+
+.hero-kicker{
+  font-family:var(--mono); font-size:13px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--slate-soft); margin-bottom:20px; display:block;
+}
+.hero h1{
+  font-size:clamp(40px, 6.4vw, 80px);
+  line-height:1.02;
+  letter-spacing:-0.01em;
+  max-width:880px;
+}
+.hero h1 .accent{ color:var(--orange); }
+.hero-sub{
+  font-family:var(--body); font-size:19px; color:var(--slate-soft);
+  max-width:560px; margin-top:26px; line-height:1.65;
+}
+.hero-cta-row{ display:flex; gap:16px; margin-top:40px; flex-wrap:wrap; align-items:center; }
+
+.btn{
+  font-family:var(--mono); font-size:13px; letter-spacing:.04em;
+  padding:14px 26px; border-radius:3px; text-decoration:none;
+  display:inline-flex; align-items:center; gap:10px;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, background .25s, color .25s;
+  border:1px solid transparent;
+  cursor:pointer;
+}
+.btn-primary{ background:var(--orange); color:var(--ink); font-weight:600; }
+.btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 24px -8px rgba(255,107,53,0.55); }
+.btn-ghost{ border-color:var(--line-strong); color:var(--paper); }
+.btn-ghost:hover{ border-color:var(--orange); color:var(--orange); transform:translateY(-2px); }
+.btn:focus-visible{ outline:2px solid var(--orange); outline-offset:3px; }
+
+/* live counter strip */
+.hero-meta{
+  margin-top:64px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--line);
+  border-left:1px solid var(--line);
+}
+.hero-meta-cell{
+  border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:20px 22px;
+}
+.hero-meta-cell .num{
+  font-family:var(--mono); font-size:clamp(20px,2.6vw,30px); color:var(--paper); font-weight:600;
+  display:block;
+}
+.hero-meta-cell .lbl{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--slate-soft); margin-top:6px; display:block;
+}
+@media (max-width:720px){
+  .hero-meta{grid-template-columns:repeat(2,1fr);}
+}
+
+/* the radar / locate ping signature element */
+.radar-wrap{
+  position:absolute;
+  right:-60px; top:48%;
+  transform:translateY(-50%);
+  width:440px; height:440px;
+  z-index:0;
+  opacity:0.9;
+}
+@media (max-width:1080px){ .radar-wrap{display:none;} }
+.radar-ring{
+  position:absolute; border:1px solid var(--line-strong); border-radius:50%;
+  top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.radar-sweep{
+  position:absolute; top:50%; left:50%; width:50%; height:2px;
+  transform-origin:0 50%;
+  background:linear-gradient(90deg, var(--orange), transparent);
+  animation:sweep 4.5s linear infinite;
+  filter:drop-shadow(0 0 6px rgba(255,107,53,0.6));
+}
+@keyframes sweep{ to{ transform:translate(0,-50%) rotate(360deg); } }
+.radar-ping{
+  position:absolute; width:8px; height:8px; border-radius:50%; background:var(--orange);
+  box-shadow:0 0 0 0 rgba(255,107,53,0.6);
+  animation:pingdot 4.5s ease-out infinite;
+}
+@keyframes pingdot{
+  0%,18%{opacity:0; box-shadow:0 0 0 0 rgba(255,107,53,0);}
+  20%{opacity:1; box-shadow:0 0 0 0 rgba(255,107,53,0.7);}
+  45%{opacity:1; box-shadow:0 0 0 14px rgba(255,107,53,0);}
+  46%,100%{opacity:0;}
+}
+
+/* ============ SECTION HEADERS ============ */
+.sec-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:56px; flex-wrap:wrap; }
+.sec-head h2{ font-size:clamp(28px,3.6vw,42px); letter-spacing:-0.01em; }
+.sec-num{ font-family:var(--mono); font-size:13px; color:var(--slate-soft); }
+
+/* ============ ABOUT / SUMMARY ============ */
+.about-grid{
+  display:grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap:64px;
+  align-items:start;
+}
+@media (max-width:880px){ .about-grid{grid-template-columns:1fr; gap:40px;} }
+
+.about-lead{
+  font-family:var(--body); font-size:22px; line-height:1.65; color:var(--paper);
+  font-weight:400;
+}
+.about-lead .hl{ color:var(--orange); font-style:italic; }
+.about-body{ margin-top:22px; color:var(--slate-soft); font-size:16.5px; }
+
+.cert-card{
+  border:1px solid var(--line-strong); border-radius:6px; padding:26px;
+  background:var(--ink-2);
+}
+.cert-card .label{ font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--orange); text-transform:uppercase; }
+.cert-row{ display:flex; justify-content:space-between; align-items:baseline; padding:14px 0; border-bottom:1px solid var(--line); }
+.cert-row:last-child{ border-bottom:none; }
+.cert-row .deg{ font-family:var(--display); font-size:15px; color:var(--paper); }
+.cert-row .yr{ font-family:var(--mono); font-size:12.5px; color:var(--slate-soft); }
+.badge-row{ display:flex; gap:10px; margin-top:18px; flex-wrap:wrap; }
+.badge{
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.05em;
+  border:1px solid var(--line-strong); border-radius:999px; padding:6px 14px;
+  color:var(--slate-soft);
+}
+
+/* ============ TICKET LOG (experience) ============ */
+.log{ display:flex; flex-direction:column; gap:0; }
+.ticket{
+  border:1px solid var(--line);
+  border-radius:6px;
+  margin-bottom:18px;
+  overflow:hidden;
+  background:var(--ink-2);
+  transition:border-color .25s, background .25s;
+}
+.ticket:hover{ border-color:var(--line-strong); background:var(--ink-3); }
+
+.ticket-head{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:22px 26px;
+  cursor:pointer;
+  gap:18px;
+  flex-wrap:wrap;
+}
+.ticket-head-left{ display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+.ticket-id{ font-family:var(--mono); font-size:12px; color:var(--slate-soft); white-space:nowrap; }
+.ticket-role{ font-family:var(--display); font-weight:600; font-size:18px; color:var(--paper); }
+.ticket-org{ font-family:var(--body); font-style:italic; color:var(--slate-soft); font-size:15px; }
+.ticket-date{ font-family:var(--mono); font-size:12px; color:var(--slate-soft); white-space:nowrap; }
+.ticket-status{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase;
+  padding:5px 12px; border-radius:999px; white-space:nowrap;
+}
+.status-current{ background:rgba(16,185,129,0.12); color:var(--green); border:1px solid rgba(16,185,129,0.35); }
+.status-closed{ background:rgba(92,122,138,0.12); color:var(--slate-soft); border:1px solid var(--line-strong); }
+
+.ticket-chevron{
+  width:20px; height:20px; flex-shrink:0;
+  transition:transform .3s;
+  color:var(--slate-soft);
+}
+.ticket.open .ticket-chevron{ transform:rotate(180deg); color:var(--orange); }
+
+.ticket-body{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .4s cubic-bezier(.2,.8,.2,1);
+}
+.ticket.open .ticket-body{ max-height:var(--bh, 900px); }
+.ticket-body-inner{ padding:0 26px 26px 26px; border-top:1px solid var(--line); padding-top:20px;}
+
+.sub-item{ display:flex; gap:16px; padding:14px 0; border-bottom:1px dashed var(--line); }
+.sub-item:last-child{ border-bottom:none; }
+.sub-tag{
+  font-family:var(--mono); font-size:11px; color:var(--orange); white-space:nowrap; padding-top:3px; min-width:118px;
+}
+.sub-text{ color:var(--paper); font-size:15.5px; line-height:1.6; }
+.sub-text b{ color:var(--paper); font-family:var(--display); font-weight:600; }
+
+@media (max-width:640px){
+  .ticket-head{padding:18px 18px;}
+  .ticket-body-inner{padding:0 18px 22px 18px;}
+  .sub-item{flex-direction:column; gap:4px;}
+  .sub-tag{min-width:0;}
+}
+
+/* ============ METRIC STRIP ============ */
+.metrics{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+  background:var(--line); border:1px solid var(--line); border-radius:6px; overflow:hidden;
+}
+.metric-cell{ background:var(--ink-2); padding:34px 26px; display:flex; flex-direction:column; }
+.metric-cell .v{ font-family:var(--display); font-size:clamp(28px,3.4vw,40px); color:var(--orange); font-weight:700; line-height:1; display:block; }
+.metric-cell .k{ font-family:var(--mono); font-size:12px; color:var(--slate-soft); margin-top:12px; letter-spacing:.03em; display:block; }
+@media (max-width:880px){ .metrics{grid-template-columns:repeat(2,1fr);} }
+
+/* ============ SKILLS ============ */
+.skill-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:6px; overflow:hidden;}
+.skill-block{ background:var(--ink-2); padding:30px 32px; }
+.skill-block .sk-title{ font-family:var(--mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--orange); margin-bottom:16px; }
+.chip-wrap{ display:flex; flex-wrap:wrap; gap:9px; }
+.chip{
+  font-family:var(--body); font-size:14px; color:var(--paper);
+  border:1px solid var(--line-strong); border-radius:4px; padding:7px 13px;
+  transition:border-color .2s, background .2s, transform .2s;
+}
+.chip:hover{ border-color:var(--orange); background:rgba(255,107,53,0.08); transform:translateY(-1px); }
+@media (max-width:780px){ .skill-grid{grid-template-columns:1fr;} }
+
+/* ============ CONTACT / FOOTER ============ */
+.contact{
+  text-align:left;
+}
+.contact h2{ font-size:clamp(34px,5.6vw,58px); max-width:760px; line-height:1.05; }
+.contact-sub{ color:var(--slate-soft); margin-top:20px; max-width:520px; font-size:17px; }
+.contact-rows{ margin-top:46px; display:flex; flex-direction:column; }
+.contact-row{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:22px 0; border-top:1px solid var(--line);
+  font-family:var(--mono); font-size:15px;
+  text-decoration:none; color:var(--paper);
+  transition:padding-left .25s, color .25s;
+}
+.contact-row:hover{ padding-left:14px; color:var(--orange); }
+.contact-row .arrow{ opacity:0; transition:opacity .25s; color:var(--orange); }
+.contact-row:hover .arrow{ opacity:1; }
+
+footer{
+  padding:34px 0 48px;
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--mono); font-size:12px; color:var(--slate-soft);
+  flex-wrap:wrap; gap:10px;
+}
+
+/* scroll-to-top fab */
+.totop{
+  position:fixed; bottom:28px; right:28px; z-index:180;
+  width:46px;height:46px;border-radius:50%;
+  background:var(--orange); color:var(--ink);
+  display:flex; align-items:center; justify-content:center;
+  border:none; cursor:pointer;
+  opacity:0; pointer-events:none; transform:translateY(10px);
+  transition:opacity .3s, transform .3s;
+}
+.totop.show{ opacity:1; pointer-events:auto; transform:translateY(0); }
+.totop:focus-visible{ outline:2px solid var(--paper); outline-offset:3px; }
+
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<!-- STATUS RAIL -->
+<div class="rail" aria-hidden="true">
+  <div class="rail-top">SCROLL&nbsp;LOG</div>
+  <div class="rail-track">
+    <div class="rail-fill" id="railFill"></div>
+    <div class="rail-dots" id="railDots"></div>
+  </div>
+  <div class="rail-bottom">VKG&nbsp;//&nbsp;2026</div>
+</div>
+
+<button class="totop" id="toTop" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<div class="shell">
+
+  <div class="topnav">
+    <div class="brand">VINAY KUMAR <b>GUPTA</b></div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#impact">Impact</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero" data-sec="Hero">
+    <div class="hero-bg-grid"></div>
+
+    <div class="radar-wrap" aria-hidden="true">
+      <svg width="440" height="440" viewBox="0 0 440 440" style="position:absolute;inset:0;">
+        <circle cx="220" cy="220" r="60" fill="none" stroke="rgba(247,244,236,0.16)"/>
+        <circle cx="220" cy="220" r="120" fill="none" stroke="rgba(247,244,236,0.16)"/>
+        <circle cx="220" cy="220" r="180" fill="none" stroke="rgba(247,244,236,0.16)"/>
+        <line x1="220" y1="20" x2="220" y2="420" stroke="rgba(247,244,236,0.08)"/>
+        <line x1="20" y1="220" x2="420" y2="220" stroke="rgba(247,244,236,0.08)"/>
+      </svg>
+      <div class="radar-sweep" style="width:220px; left:220px; top:220px;"></div>
+      <div class="radar-ping" style="top:160px; left:300px; animation-delay:0s;"></div>
+      <div class="radar-ping" style="top:280px; left:150px; animation-delay:1.5s;"></div>
+      <div class="radar-ping" style="top:120px; left:160px; animation-delay:3s;"></div>
+    </div>
+
+    <div class="wrap hero-inner">
+      <span class="hero-kicker reveal in">LOCATE&nbsp;360 / TECHX &nbsp;·&nbsp; FIELD&#8209;OPS PLATFORMS &nbsp;·&nbsp; STRAVISO INDIA</span>
+      <h1 class="reveal in reveal-delay-1">I turn field&#8209;ops<br>chaos into <span class="accent">shipped</span><br>product.</h1>
+      <p class="hero-sub reveal in reveal-delay-2">Lead Business Analyst &amp; Product Owner with 10+ years translating messy, on&#8209;the&#8209;ground requirements &mdash; from utility locate crews to telecom field technicians &mdash; into platforms that 30,000+ daily users actually rely on. PMP &amp; CSM certified.</p>
+      <div class="hero-cta-row reveal in reveal-delay-3">
+        <a href="#experience" class="btn btn-primary">Read the build log →</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+
+      <div class="hero-meta reveal in reveal-delay-3">
+        <div class="hero-meta-cell">
+          <span class="num" id="counterTx">0</span>
+          <span class="lbl">Daily transactions processed*</span>
+        </div>
+        <div class="hero-meta-cell">
+          <span class="num">30,000+</span>
+          <span class="lbl">Daily field users supported</span>
+        </div>
+        <div class="hero-meta-cell">
+          <span class="num">1,400+</span>
+          <span class="lbl">Enterprise customers served</span>
+        </div>
+        <div class="hero-meta-cell">
+          <span class="num">10+ yrs</span>
+          <span class="lbl">B2B SaaS &amp; field-service delivery</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" data-sec="About">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Field notes</h2>
+        <span class="sec-num">/ 01 — ABOUT</span>
+      </div>
+      <div class="about-grid">
+        <div class="reveal">
+          <p class="about-lead">Most product work fails quietly &mdash; in the gap between what a <span class="hl">requirement document says</span> and what a technician standing in a trench, with no signal, actually needs the app to do.</p>
+          <p class="about-body">That gap is where I've spent my career. Over 10+ years across B2B SaaS and field-service platforms, I've owned roadmaps for products used by <strong style="color:var(--paper)">30,000+ daily field technicians</strong> and <strong style="color:var(--paper)">1,400+ enterprise customers</strong> &mdash; including utility locators working offline underground, telecom crews activating ONTs on a deadline, and managers trying to see their whole team's queue in one glance.</p>
+          <p class="about-body">My job is rarely the glamorous part of "product." It's the requirement no one wrote down, the edge case that breaks at 10M transactions a day, the acceptance criterion that decides whether a feature actually ships or just looks finished. I write the BRD that the engineer trusts, run the UAT that catches what the demo missed, and keep four teams &mdash; mobile, backend, portal, and the client &mdash; reading from the same page.</p>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <div class="cert-card">
+            <div class="label">Credentials</div>
+            <div class="cert-row"><span class="deg">PMP — Project Management Professional</span></div>
+            <div class="cert-row"><span class="deg">CSM — Certified Scrum Master</span></div>
+            <div class="cert-row"><span class="deg">MBA, Business &amp; Finance</span><span class="yr">2018</span></div>
+            <div class="cert-row"><span class="deg">B.Com, Finance</span><span class="yr">2009</span></div>
+            <div class="badge-row">
+              <span class="badge">Sikkim Manipal University</span>
+              <span class="badge">MJP Rohilkhand University</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE: TICKET LOG -->
+  <section id="experience" data-sec="Experience">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Build log</h2>
+        <span class="sec-num">/ 02 — EXPERIENCE</span>
+      </div>
+
+      <div class="log reveal" id="ticketLog">
+
+        <!-- StraViso -->
+        <div class="ticket open" data-ticket>
+          <div class="ticket-head" data-toggle tabindex="0" role="button" aria-expanded="true">
+            <div class="ticket-head-left">
+              <span class="ticket-id">#TKT-07</span>
+              <span class="ticket-role">Lead Business Analyst</span>
+              <span class="ticket-org">StraViso India Pvt. Ltd.</span>
+            </div>
+            <div class="ticket-head-left">
+              <span class="ticket-status status-current">Live</span>
+              <span class="ticket-date">Aug 2021 — Present</span>
+              <svg class="ticket-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-body-inner">
+              <div class="sub-item">
+                <span class="sub-tag">TECHX · USIC</span>
+                <span class="sub-text"><b>100% offline field app</b> serving 12,000 users and ~10M daily transactions &mdash; job statusing, locate capture, Bluetooth device pairing, and AI&#8209;driven compliance checks. Improved throughput, data accuracy, and revenue.</span>
+              </div>
+              <div class="sub-item">
+                <span class="sub-tag">TECH2GO · LUMEN</span>
+                <span class="sub-text"><b>Field technician app</b> for 20,000 users, digitizing circuit diagnostics, timesheets, job statusing, and ONT activation/deactivation &mdash; a 20% gain in technician productivity.</span>
+              </div>
+              <div class="sub-item">
+                <span class="sub-tag">TECHX MANAGER</span>
+                <span class="sub-text">Manager companion app giving frontline leaders real&#8209;time visibility into team queues, ticket assignment/transfer, and team chat &mdash; reducing coordination overhead and improving turnaround.</span>
+              </div>
+              <div class="sub-item">
+                <span class="sub-tag">LOCATEHUB · SAAS</span>
+                <span class="sub-text">Analytics portal for 1,400 enterprise customers, including AT&amp;T and Duke Energy &mdash; enabling data&#8209;driven load planning and resource allocation for senior leadership.</span>
+              </div>
+              <div class="sub-item">
+                <span class="sub-tag">MYTASK EASY</span>
+                <span class="sub-text">Internal task/project management tool scaled to 500+ users, improving project tracking and cutting development cycle time.</span>
+              </div>
+              <div class="sub-item">
+                <span class="sub-tag">KNOWLEDGE HUB</span>
+                <span class="sub-text">Centralized MediaWiki documentation platform, eliminating knowledge silos and improving onboarding company&#8209;wide.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Safalta -->
+        <div class="ticket" data-ticket>
+          <div class="ticket-head" data-toggle tabindex="0" role="button" aria-expanded="false">
+            <div class="ticket-head-left">
+              <span class="ticket-id">#TKT-06</span>
+              <span class="ticket-role">Operations Manager</span>
+              <span class="ticket-org">Safalta (Amar Ujala)</span>
+            </div>
+            <div class="ticket-head-left">
+              <span class="ticket-status status-closed">Closed</span>
+              <span class="ticket-date">Oct 2020 — Jul 2021</span>
+              <svg class="ticket-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-body-inner">
+              <div class="sub-item">
+                <span class="sub-tag">OPS &amp; MARKETING</span>
+                <span class="sub-text">Led operations and marketing strategy across digital content (YouTube, Instagram, Shorts, push notifications), live class scheduling, and teacher/content planning.</span>
+              </div>
+              <div class="sub-item">
+                <span class="sub-tag">LIFECYCLE DATA</span>
+                <span class="sub-text">Managed user lifecycle data &mdash; sales, attrition, outstanding &mdash; and presented key metrics directly to the MD, feeding app feedback into product improvements.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fitness First (Business Finance Analyst) -->
+        <div class="ticket" data-ticket>
+          <div class="ticket-head" data-toggle tabindex="0" role="button" aria-expanded="false">
+            <div class="ticket-head-left">
+              <span class="ticket-id">#TKT-05</span>
+              <span class="ticket-role">Business Finance Analyst</span>
+              <span class="ticket-org">Fitness First India</span>
+            </div>
+            <div class="ticket-head-left">
+              <span class="ticket-status status-closed">Closed</span>
+              <span class="ticket-date">Dec 2019 — Jul 2020</span>
+              <svg class="ticket-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-body-inner">
+              <div class="sub-item">
+                <span class="sub-tag">ERP MIGRATION</span>
+                <span class="sub-text">Led Pan&#8209;India ERP migration (Tally → Oracle) in 3 months with zero disruption, then owned ERP operations nationwide.</span>
+              </div>
+              <div class="sub-item">
+                <span class="sub-tag">REVENUE &amp; CRM</span>
+                <span class="sub-text">Partnered with the Revenue Head on revenue management and CRM migration, improving operational efficiency by 20%.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aakash -->
+        <div class="ticket" data-ticket>
+          <div class="ticket-head" data-toggle tabindex="0" role="button" aria-expanded="false">
+            <div class="ticket-head-left">
+              <span class="ticket-id">#TKT-04</span>
+              <span class="ticket-role">Assistant Manager</span>
+              <span class="ticket-org">Aakash Educational Services</span>
+            </div>
+            <div class="ticket-head-left">
+              <span class="ticket-status status-closed">Closed</span>
+              <span class="ticket-date">Dec 2018 — Oct 2019</span>
+              <svg class="ticket-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-body-inner">
+              <div class="sub-item">
+                <span class="sub-tag">CRM INTEGRATION</span>
+                <span class="sub-text">Integrated Ameyo CRM, cutting customer resolution time 20% and lifting NPS by 12%.</span>
+              </div>
+              <div class="sub-item">
+                <span class="sub-tag">ANALYTICS</span>
+                <span class="sub-text">Built analytics dashboards covering 165 centers nationwide to support leadership decisions.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fitness First Senior Analyst -->
+        <div class="ticket" data-ticket>
+          <div class="ticket-head" data-toggle tabindex="0" role="button" aria-expanded="false">
+            <div class="ticket-head-left">
+              <span class="ticket-id">#TKT-03</span>
+              <span class="ticket-role">Senior Analyst</span>
+              <span class="ticket-org">Fitness First India</span>
+            </div>
+            <div class="ticket-head-left">
+              <span class="ticket-status status-closed">Closed</span>
+              <span class="ticket-date">May 2015 — Dec 2018</span>
+              <svg class="ticket-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-body-inner">
+              <div class="sub-item">
+                <span class="sub-tag">CRM TRANSFORM</span>
+                <span class="sub-text">Led CRM transformation improving escalation handling; automated workflows, cutting processing time from 7 to 3 days (~57% reduction).</span>
+              </div>
+              <div class="sub-item">
+                <span class="sub-tag">REPORTING</span>
+                <span class="sub-text">Built nationwide reporting frameworks used across the business.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FIS -->
+        <div class="ticket" data-ticket>
+          <div class="ticket-head" data-toggle tabindex="0" role="button" aria-expanded="false">
+            <div class="ticket-head-left">
+              <span class="ticket-id">#TKT-02</span>
+              <span class="ticket-role">Senior Team Member</span>
+              <span class="ticket-org">FIS</span>
+            </div>
+            <div class="ticket-head-left">
+              <span class="ticket-status status-closed">Closed</span>
+              <span class="ticket-date">Apr 2010 — May 2015</span>
+              <svg class="ticket-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-body-inner">
+              <div class="sub-item">
+                <span class="sub-tag">SLA OPERATIONS</span>
+                <span class="sub-text">Managed SLA&#8209;critical operations for international clients; built SOPs and trained new joiners, driving measurable reductions in SLA breaches.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT METRICS -->
+  <section id="impact" data-sec="Impact">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>What shipped, measured</h2>
+        <span class="sec-num">/ 03 — IMPACT</span>
+      </div>
+      <div class="metrics reveal">
+        <div class="metric-cell"><span class="v">20%</span><span class="k">Technician productivity gain — Tech2Go</span></div>
+        <div class="metric-cell"><span class="v">~10M</span><span class="k">Daily transactions handled — TechX (offline)</span></div>
+        <div class="metric-cell"><span class="v">57%</span><span class="k">Cut in escalation processing time (7→3 days)</span></div>
+        <div class="metric-cell"><span class="v">12%</span><span class="k">NPS lift from Ameyo CRM integration</span></div>
+      </div>
+      <p style="margin-top:18px; font-family:var(--mono); font-size:11.5px; color:var(--slate-soft);">*Daily transaction figure reflects TechX platform volume reported in career record.</p>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" data-sec="Skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Toolkit</h2>
+        <span class="sec-num">/ 04 — SKILLS</span>
+      </div>
+      <div class="skill-grid reveal">
+        <div class="skill-block">
+          <div class="sk-title">Business Analysis &amp; Delivery</div>
+          <div class="chip-wrap">
+            <span class="chip">Requirements Engineering</span>
+            <span class="chip">BRD / PRD</span>
+            <span class="chip">User Stories</span>
+            <span class="chip">Acceptance Criteria</span>
+            <span class="chip">UAT</span>
+            <span class="chip">Stakeholder Management</span>
+            <span class="chip">Agile / Scrum</span>
+            <span class="chip">SDLC</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <div class="sk-title">Product &amp; Platform</div>
+          <div class="chip-wrap">
+            <span class="chip">SaaS Platforms</span>
+            <span class="chip">B2B Products</span>
+            <span class="chip">CRM Systems</span>
+            <span class="chip">Mobile &amp; Web Apps</span>
+            <span class="chip">Internal Tools</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <div class="sk-title">Data &amp; Analytics</div>
+          <div class="chip-wrap">
+            <span class="chip">Google Analytics</span>
+            <span class="chip">Data Studio</span>
+            <span class="chip">SQL</span>
+            <span class="chip">KPI Dashboards</span>
+            <span class="chip">Performance Analysis</span>
+            <span class="chip">Reporting &amp; Insights</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <div class="sk-title">Process &amp; Operations</div>
+          <div class="chip-wrap">
+            <span class="chip">Process Optimization</span>
+            <span class="chip">Program Coordination</span>
+            <span class="chip">Risk &amp; Dependency Mgmt</span>
+          </div>
+        </div>
+        <div class="skill-block" style="grid-column: 1 / -1;">
+          <div class="sk-title">Tools</div>
+          <div class="chip-wrap">
+            <span class="chip">Jira</span>
+            <span class="chip">Figma</span>
+            <span class="chip">Visio</span>
+            <span class="chip">Excel (Advanced)</span>
+            <span class="chip">PowerPoint</span>
+            <span class="chip">Google Analytics</span>
+            <span class="chip">ChatGPT</span>
+            <span class="chip">Google Gemini</span>
+            <span class="chip">Claude</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact" data-sec="Contact">
+    <div class="wrap">
+      <div class="eyebrow reveal">/ 05 — GET IN TOUCH</div>
+      <h2 class="reveal reveal-delay-1">Have a roadmap that needs<br>someone to actually ship it?</h2>
+      <p class="contact-sub reveal reveal-delay-2">Open to Product Manager and senior Business Analyst roles where field complexity meets real product ownership.</p>
+
+      <div class="contact-rows reveal reveal-delay-3">
+        <a class="contact-row" href="mailto:09vinaykumargupta@gmail.com">
+          <span>Email</span>
+          <span>09vinaykumargupta@gmail.com <span class="arrow">→</span></span>
+        </a>
+        <a class="contact-row" href="tel:+917840020007">
+          <span>Phone</span>
+          <span>+91 78400 20007 <span class="arrow">→</span></span>
+        </a>
+        <a class="contact-row" href="https://www.linkedin.com/in/vinaygupta-productmanagement/" target="_blank" rel="noopener">
+          <span>LinkedIn</span>
+          <span>/in/vinaygupta-productmanagement <span class="arrow">→</span></span>
+        </a>
+      </div>
+
+      <footer>
+        <span>© 2026 Vinay Kumar Gupta</span>
+        <span>Built as a field report, not a brochure.</span>
+      </footer>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  // ---------- counter animation ----------
+  const txEl = document.getElementById('counterTx');
+  let txVal = 0;
+  const txTarget = 9870000; // ~10M, ticks up to suggest "live" volume
+  function fmt(n){ return n.toLocaleString('en-US'); }
+  function tick(){
+    const inc = Math.floor(Math.random()*4000)+1500;
+    txVal = Math.min(txVal + inc, txTarget);
+    txEl.textContent = fmt(txVal) + (txVal>=txTarget ? '+' : '');
+    if(txVal < txTarget){ requestAnimationFrame(()=>setTimeout(tick, 18)); }
+    else {
+      // gentle live jitter once it reaches target, like a real counter
+      setInterval(()=>{
+        const jitter = Math.floor(Math.random()*900);
+        txEl.textContent = fmt(txTarget + jitter) + '+';
+      }, 1800);
+    }
+  }
+  // start counter once hero is visible
+  const heroObs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ tick(); heroObs.disconnect(); } });
+  }, {threshold:0.3});
+  heroObs.observe(document.getElementById('hero'));
+
+  // ---------- reveal on scroll ----------
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(el=>revealObs.observe(el));
+
+  // ---------- status rail: scroll progress + section dots ----------
+  const sections = Array.from(document.querySelectorAll('section[data-sec]'));
+  const railFill = document.getElementById('railFill');
+  const railDots = document.getElementById('railDots');
+
+  sections.forEach((sec, i)=>{
+    const dot = document.createElement('div');
+    dot.className = 'rail-dot';
+    dot.style.top = ((i/(sections.length-1))*100) + '%';
+    dot.title = sec.getAttribute('data-sec');
+    railDots.appendChild(dot);
+  });
+  const dotEls = Array.from(railDots.querySelectorAll('.rail-dot'));
+
+  function onScroll(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, (scrollTop/docHeight)*100) : 0;
+    railFill.style.height = pct + '%';
+
+    // toggle back-to-top
+    document.getElementById('toTop').classList.toggle('show', scrollTop > 600);
+
+    // active section dot
+    let activeIdx = 0;
+    sections.forEach((sec, i)=>{
+      const rect = sec.getBoundingClientRect();
+      if(rect.top < window.innerHeight*0.5){ activeIdx = i; }
+    });
+    dotEls.forEach((d,i)=> d.classList.toggle('active', i===activeIdx));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  document.getElementById('toTop').addEventListener('click', ()=>{
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  // ---------- ticket accordion ----------
+  document.querySelectorAll('[data-toggle]').forEach(head=>{
+    function toggle(){
+      const ticket = head.closest('[data-ticket]');
+      const body = ticket.querySelector('.ticket-body');
+      const inner = ticket.querySelector('.ticket-body-inner');
+      const isOpen = ticket.classList.contains('open');
+      if(isOpen){
+        body.style.setProperty('--bh', body.scrollHeight + 'px');
+        requestAnimationFrame(()=>{ ticket.classList.remove('open'); head.setAttribute('aria-expanded','false'); });
+      } else {
+        ticket.classList.add('open');
+        head.setAttribute('aria-expanded','true');
+        body.style.setProperty('--bh', inner.scrollHeight + 'px');
+      }
+    }
+    head.addEventListener('click', toggle);
+    head.addEventListener('keydown', (e)=>{
+      if(e.key==='Enter' || e.key===' '){ e.preventDefault(); toggle(); }
+    });
+  });
+  // set initial open height for the already-open ticket
+  window.addEventListener('load', ()=>{
+    document.querySelectorAll('.ticket.open').forEach(t=>{
+      const body = t.querySelector('.ticket-body');
+      const inner = t.querySelector('.ticket-body-inner');
+      body.style.setProperty('--bh', inner.scrollHeight + 'px');
+    });
+  });
+
+  // ---------- smooth nav active link (optional enhancement) ----------
+})();
+</script>
+
+</body>
+</html>
